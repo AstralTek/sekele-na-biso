@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Application de Chiffrement</title>
+</head>
+<body>
+    <div class="container">
+        <h1> Application de Chiffrement</h1>
+        <p class="subtitle">Chiffrez et déchiffrez vos textes avec différentes méthodes</p>
+
+        <div class="main-content">
+            <!-- Sélection du mode -->
+            <div class="mode-section">
+                <label for="mode">Sélectionnez un mode de chiffrement:</label>
+                <select id="mode" onchange="updateKeyFields()">
+                    <option value="cesar">César</option>
+                    <option value="playfair">PlayFair</option>
+                    <option value="affin">Affin</option>
+                    <option value="autokey">Autokey</option>
+                    <option value="vigenere">Vigenère</option>
+                </select>
+            </div>
+
+            <!-- Description du mode -->
+            <div class="description" id="description"></div>
+
+            <!-- Champs de clé -->
+            <div class="key-section">
+                <div class="key-input">
+                    <label for="key">Clé principale:</label>
+                    <input type="text" id="key" placeholder="Entrez la clé">
+                </div>
+                <div class="key-input" id="key2-container" style="display: none;">
+                    <label for="key2">Clé secondaire (décalage):</label>
+                    <input type="text" id="key2" placeholder="Entrez la clé secondaire">
+                </div>
+            </div>
+
+            <!-- Texte d'entrée -->
+            <div class="text-section">
+                <label for="inputText">Texte à chiffrer/déchiffrer:</label>
+                <textarea id="inputText" placeholder="Entrez votre texte ici..."></textarea>
+            </div>
+
+            <!-- Boutons d'action -->
+            <div class="button-section">
+                <button class="btn encrypt-btn" onclick="encrypt()"> Chiffrer</button>
+                <button class="btn decrypt-btn" onclick="decrypt()"> Déchiffrer</button>
+                <button class="btn clear-btn" onclick="clearAll()"> Effacer</button>
+            </div>
+
+            <!-- Résultat -->
+            <div class="result-section">
+                <label for="outputText">Résultat:</label>
+                <textarea id="outputText" readonly></textarea>
+                <button class="btn copy-btn" onclick="copyResult()"> Copier</button>
+            </div>
+
+            <!-- Messages -->
+            <div id="message" class="message"></div>
+        </div>
+
+        <!-- Informations -->
+        <div class="info-section">
+            <h3> Informations sur les modes</h3>
+            <div class="info-content">
+                <div class="info-item">
+                    <strong>César:</strong> Décalage simple (clé = nombre entre 1-25)
+                </div>
+                <div class="info-item">
+                    <strong>PlayFair:</strong> Chiffrement par digraphe
+                </div>
+                <div class="info-item">
+                    <strong>Affin:</strong> Combinaison multiplication/addition (clés a et b)
+                </div>
+                <div class="info-item">
+                    <strong>Autokey:</strong> Clé étendable automatiquement
+                </div>
+                <div class="info-item">
+                    <strong>Vigenère:</strong> Polyalphabétique avec clé répétée
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+__pycache__
+tpcrypto
+*.pyc
+env/
+venv/
+.env
